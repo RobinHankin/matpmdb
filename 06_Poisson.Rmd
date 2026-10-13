@@ -33,7 +33,7 @@ knitr::kable(jj,caption="limiting process for the Poisson distribution")
 ```
 
 
-```{r}
+```{r plotpoiss}
 n <- 10^(1:3)
 x <- 0:10
 plot(x,x*0.03,type='n')
@@ -78,7 +78,7 @@ $\lambda=4.5$ in R.  The relevant functions are `dpois()`,
 reference.  First of all, we will sample from the distribution:
 
 
-```{r}
+```{r userpois}
 rpois(40,lambda=4.5)
 ```
 
@@ -86,7 +86,7 @@ See how random observations from the Poisson are non-negative
 integers.  We can verify that the probabilities of the Poisson add up
 to 1:
 
-```{r}
+```{r sumdpois}
 sum(dpois(0:100,lambda=4.5))
 ```
 
@@ -95,7 +95,7 @@ not including numbers over 100; but the difference will be small).
 The mean of the Poisson distribution is known to be $\lambda$ (this is
 inherited from the binomial), and we can verify this numerically:
 
-```{r}
+```{r meanpois3}
 mean(rpois(1e6,lambda=4.5))
 mean(rpois(1e6,lambda=4.5))
 mean(rpois(1e6,lambda=4.5))
@@ -109,7 +109,7 @@ $\lambda=4.5$; the small differences are due to random variability.
 
 Here we plot a couple of histograms of Poisson distributions.
 
-```{r}
+```{r plotpois010}
 x <- 0:10
 plot(x,dpois(x,3.2),type='h',lwd=2,main='Poisson distribution, lambda=2')
 ```
@@ -118,7 +118,7 @@ The Poisson distribution has a characteristic shape, slightly left
 skewed.
 
 
-```{r}
+```{r plotpois100}
 x <- 0:100
 plot(x,dpois(x,50),type='h',lwd=2,main='Poisson distribution, lambda=50')
 ```
@@ -146,14 +146,14 @@ statement in the whole of this course.
 It is easy to plot a likelihood curve:
 
 
-```{r}
+```{r poislikelihood}
 lambda <- seq(from=1,to=7,len=100)
 plot(lambda,dpois(3,lambda),main='likelihood function for lambda')
 ```
 
 and a support curve is easy too:
 		
-```{r}
+```{r poissupport}
 lambda <- seq(from=1,to=7,len=100)
 supp <- dpois(3,lambda,log=TRUE)
 plot(lambda,supp-max(supp),main='support function for lambda')
