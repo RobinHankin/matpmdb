@@ -24,7 +24,7 @@ the general theory.  First we will take our data, drawn from a classic
 dataset describing sepal lengths of iris flowers:
 
 
-```{r}
+```{r iris3vir}
 d <- iris3[,1,"Virginica"]
 d
 hist(d,col='gray')
@@ -41,7 +41,7 @@ lengths.  That is, we assume that sepal lengths are a random variable
 drawn from $N(\mu,\sigma)$ [Gaussian distribution] but with unknown
 mean $\mu$.  Of course we can calculate the *sample* mean of our data:
 
-```{r}
+```{r meand}
 mean(d)
 ```
 
@@ -73,7 +73,7 @@ correct by numerical sampling; we use a standard Gaussian $N(0,1)$ on
 the grounds that we know the true value of the mean and standard
 deviation.  Supposing we have a sample of size 40:
 
-```{r}
+```{r 3meanrnorm}
 mean(rnorm(40))
 mean(rnorm(40))
 mean(rnorm(40))
@@ -85,7 +85,7 @@ that the sample mean is distributed as
 $N\left(0,\frac{1}{\sqrt{40}}\right)$.  We can verify this using
 `replicate()`:
 
-```{r}
+```{r showreplicate}
 width <- 0.05
 n <- 100000
 sample_means <- replicate(n,mean(rnorm(40)))
@@ -112,7 +112,7 @@ sepals are longer?
 
 Well, the sample mean certainly exceeds 6.4:
 
-```{r}
+```{r meand1}
 mean(d)
 ```
 
@@ -134,7 +134,7 @@ If the null is true, we have a standard error of
 $\frac{\sigma}{\sqrt{n}}$:
 
 
-```{r}
+```{r showSEM}
 x <- seq(from=6.1,to=6.8,len=100)
 n <- length(d)
 SEM <- sd(d)/sqrt(n)
@@ -167,7 +167,7 @@ extreme" means "larger than the observed sample mean", although other
 interpretations are possible and considered later.
 
 
-```{r}
+```{r showpval}
 x <- seq(from=6.1,to=6.8,len=100)
 n <- length(d)
 SEM <- sd(d)/sqrt(n)
@@ -183,7 +183,7 @@ abline(v=mean(d),lwd=5,col='red')
 It is easy to calculate the pvalue in R:
 
 
-```{r}
+```{r easycalc}
 1-pnorm(mean(d),6.4,SEM)
 ```
 
@@ -209,13 +209,13 @@ is uncertain, as we can see by numerical sampling, here with sample
 size 100:
 
 
-```{r}
+```{r rep6100}
 replicate(6,sd(rnorm(100)))
 ```
 
 and if the number of observations is smaller, say 4, then the uncertainty is higher:
 
-```{r}
+```{r rep64}
 replicate(6,sd(rnorm(4)))
 ```
 
@@ -229,7 +229,7 @@ reflect the fact that we are conditioning on an estimated value of the
 variance.  In any event, the R idiom is straightforward:
 
 
-```{r}
+```{r ttestoneside}
 t.test(d,mu=5.6,alternative="greater")
 ```
 
@@ -249,7 +249,7 @@ Up to now, "more extreme" has meant "larger" but it could easily mean
 "further away from the null mean" and we would get an image like the
 following:
 
-```{r}
+```{r moreextreme}
 x <- seq(from=6.1,to=6.8,len=100)
 n <- length(d)
 SEM <- sd(d)/sqrt(n)
@@ -268,7 +268,7 @@ abline(v=mean(d),lwd=5,col='red')
 
 In this case the p-value will be double the one-sided value:
 
-```{r}
+```{r pvaltimes2twoside}
 2*(1-pnorm(mean(d),6.4,SEM))
 ```
 
@@ -316,7 +316,7 @@ Suppose we collect weights kiwi birds from two forests, forest A and
 forest B, and want to know whether the kiwi from A and B differ.
 The data is
 
-```{r}
+```{r kiwiab}
 kiwi_a <- c(0.9, 1.02, 1.07, 0.92, 0.84, 0.9, 1.06, 1.01, 1.14, 0.96)
 kiwi_b <- c(1.09, 1.14, 1.15, 1.03, 1.18, 1.04, 1.18, 1.17, 1.08, 1.02, 
 0.99, 1.06, 1.03)
@@ -324,14 +324,14 @@ kiwi_b <- c(1.09, 1.14, 1.15, 1.03, 1.18, 1.04, 1.18, 1.17, 1.08, 1.02,
 
 We can calculate the *sample* means easily:
 
-```{r}
+```{r meankiwiab}
 mean(kiwi_a)
 mean(kiwi_b)
 ```
 
 But to assess whether this is evidence for the *population* means differing we need a t-test:
 
-```{r}
+```{r ttestkiwiab}
 t.test(kiwi_a,kiwi_b)
 ```
 
@@ -349,7 +349,7 @@ collect exam scores for students before and after some instruction,
 and want to investigate whether the instruction was effective.  The
 data is:
 
-```{r}
+```{r beforeafter}
 before <- c(smith=112, jones=199, robinson=120, taylor=89, williams=100, brown=110)
 after  <- c(smith=119, jones=201, robinson=137, taylor=91, williams=104, brown=109)
 before
@@ -364,7 +364,7 @@ _after_).
 There are two natural approaches.  The simplest is to consider the
 difference in scores and perform a t-test on that:
 
-```{r}
+```{r ttestdiff}
 t.test(before-after,alternative="less")
 ```
 
@@ -374,7 +374,7 @@ assumes that the variance is unaltered by the instruction, which might
 be incorrect (why?).  We can adjust for this by using the *paired*
 t-test:
 
-```{r}
+```{r ttestpaired}
 t.test(before, after, paired=TRUE,alternative="less")
 ```
 
@@ -391,7 +391,7 @@ probability of success $p > \frac{1}{2}$.  Our data is 58 heads out of
 To proceed, we specify a null hypothesis $H_0\colon p=\frac{1}{2}$ and
 try to obtain a p-value.  The p-value is directly computable in R:
 
-```{r}
+```{r exactpval}
 sum(dbinom(58:100,100,1/2))
 ```
 
@@ -399,7 +399,7 @@ See how the above is a *direct* implementation of the definition of
 p-value.  In this case, the p-value is 6.6\% so we fail to reject the
 null.  Visually:
 
-```{r}
+```{r visualpval}
 x <- 0:100
 plot(x,dbinom(x,100,1/2),col=c(rep("black",59),rep("pink",42)),type="h",lwd=2,main="null distribution; observation=58")
 legend("topleft",lty=1,lwd=2,col=c("pink","black"),
@@ -411,7 +411,7 @@ obtaining the observation (58 in this case), or an observation more
 extreme ($>58$).  This is precisely the definition of p-value.
 Incidentally, the professional would use `pbinom()`:
 
-```{r}
+```{r pbinompval}
 pbinom(57,100,1/2,lower.tail=FALSE)
 ```
 
@@ -429,7 +429,7 @@ $>69$ heads or $<31$ heads, these values being equally distant from
 
 The p-value would then be 
 
-```{r}
+```{r specifypval}
 sum(dbinom(c(0:31,69:100),100,1/2))
 ```
 
@@ -472,7 +472,7 @@ sometimes used, but we will stick to 95\% here).
 To fix ideas, consider the following dataset, representing weights of
 kiwi birds:
 
-```{r}
+```{r kiwi1mean}
 kiwi <- c(0.95, 0.56, 0.86, 0.83, 0.88, 0.77, 1.09)
 mean(kiwi)
 ```
@@ -481,7 +481,7 @@ Thus the mean value of the kiwi weights is about 0.85kg.  We might
 hypothesise that the population mean $\mu$ is 0.9kg, and test this
 hypothesis using `t.test()`:
 
-```{r}
+```{r kiwi09}
 t.test(kiwi,mu=0.9)$p.value
 ```
 
@@ -492,7 +492,7 @@ p-value exceeds 0.05.  This says that the population mean being 0.9 is
 somehow consistent with our data.  We can now test the hypothesis that
 $\mu=1.2$:
 
-```{r}
+```{r kiwi12}
 t.test(kiwi,mu=1.2)$p.value
 ```
 
