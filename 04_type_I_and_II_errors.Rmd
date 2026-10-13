@@ -114,7 +114,7 @@ critical region, we reject the null; observe that if the null is true
 we reject it only with a small probability.  Study the following
 diagram:
 
-```{r criticalfivepercent,fig.cap="A one-sided critical region"}
+```{r criticalfivepercent,fig.cap="A one-sided critical region", out.width="80%"}
 x <- seq(from=-5,to=5,len=100)
 plot(x,dnorm(x),type='n',xlab='sample mean',ylab='probability density')
 abline(v=qnorm(0.95))
