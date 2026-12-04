@@ -63,22 +63,24 @@ arranged.
 
 Schedule: representative comments.
 
-Distinction: dataset meets brief, appropriate picture included.  First 5
-lines of data given.  A structured, engaging sequence of correctly
-applied statistical analyses given, including R code, which are
-interpreted correctly.  Conclusions clear and supported by the text.
-Conversation reveals in-depth familiarity with dataset, visualisations
-and statistical analysis used.
+Fail: material given in haphazard or unjustifed sequence;
+repetitions given.  p-values misinterpreted.  Nulls not credible and
+many obvious nulls not considered.  Regression analysis presented with
+no scattergraph.  Conclusions weak or unjustified.  
+
+Pass: analysis includes some correct results but uses flawed
+calculations.  Occasional misinterpretations or other venial problems.
 
 Merit: dataset arguably meets brief.  Analyses mostly correct, but
-occasional lapses in application [e.g. applying discreted techniques
-to non-count data].  Material given in unclear or unmotivated order.
-Most obvious nulls not considered.  Conclusions sketchy.  Conversation
+possibly with occasional lapses in application [e.g. applying discrete
+techniques to non-count data].  Broadly correct work.  Conversation
 shows some familiarity with dataset and analyses used.
 
-Pass: Analysis includes some correct results but uses flawed
-calculations.  Material given in haphazard or unjustifed sequence;
-repetitions given.  p-values misinterpreted.  Regression analysis
-presented with no scattergraph.  Conclusions weak or unjustified.
-Conversation shows little familiarity with dataset or structure of
-portfolio; and flawed understanding of statistical analysis presented.
+Distinction: dataset meets brief, appropriate picture included.  First
+5 lines of data given.  A structured, engaging sequence of correctly
+applied statistical analyses given, including R code, which are
+interpreted correctly.  Conclusions clear and supported by the text.
+Nulls credible and meaningful in context.  Conversation reveals
+in-depth familiarity with dataset, visualisations and statistical
+analysis used.
+
